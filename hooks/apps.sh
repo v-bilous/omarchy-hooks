@@ -18,6 +18,7 @@ declare -A APPS_LIST=(
   ["thunderbird"]=""
   ["jetbrains-toolbox"]=""
   ["tailscale"]="sudo systemctl enable --now tailscaled"
+  ["bitwarden"]=""
 )
 
 check_app_installed() {
@@ -108,4 +109,3 @@ main() {
 }
 
 main
-
