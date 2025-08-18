@@ -5,7 +5,7 @@ Post-installation scripts and configurations for the Omarchy development environ
 ## Quick Installation
 
 ```bash
-curl -sSL https://bilous.pro | bash
+curl -sSL https://raw.githubusercontent.com/v-bilous/omarchy-hooks/refs/heads/main/bootstrap.sh | bash
 ```
 
 ## What Gets Installed
