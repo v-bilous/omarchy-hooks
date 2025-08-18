@@ -14,6 +14,7 @@ error() {
 # Define packages with their post-installation commands
 declare -A PACKAGES_LIST=(
   ["awsvpnclient"]="sudo systemctl enable --now systemd-resolved.service"
+  ["aws-cli-bin"]=""
 )
 
 check_package_installed() {
@@ -105,4 +106,3 @@ main() {
 }
 
 main
-

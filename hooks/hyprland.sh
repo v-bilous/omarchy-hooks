@@ -9,6 +9,9 @@ readonly INPUT_CONFIG="${HYPR_CONFIG_DIR}/input.conf"
 readonly REPO_BINDINGS="${SCRIPT_DIR}/../configs/hyprland-bindings.conf"
 readonly REPO_INPUT="${SCRIPT_DIR}/../configs/hyprland-input.conf"
 
+# Source common backup functions
+source "${SCRIPT_DIR}/_common/backup.sh"
+
 log() {
   echo "$(date '+%Y-%m-%d %H:%M:%S') [HYPRLAND] $*"
 }
@@ -43,27 +46,7 @@ setup_hypr_config() {
   mkdir -p "${HYPR_CONFIG_DIR}"
 }
 
-cleanup_old_backups() {
-  local target_file="$1"
-  local config_type="$2"
 
-  # Find all backup files for this config
-  local backup_pattern="${target_file}.backup.*"
-  local backup_files=($(ls -1t ${backup_pattern} 2>/dev/null || true))
-
-  # Keep only the most recent backup, remove the rest
-  if [[ ${#backup_files[@]} -gt 1 ]]; then
-    local most_recent="${backup_files[0]}"
-    log "Keeping most recent ${config_type} backup: $(basename "${most_recent}")"
-
-    # Remove older backups
-    for ((i = 1; i < ${#backup_files[@]}; i++)); do
-      local old_backup="${backup_files[i]}"
-      log "Removing old ${config_type} backup: $(basename "${old_backup}")"
-      rm -f "${old_backup}"
-    done
-  fi
-}
 
 apply_config_file() {
   local repo_file="$1"
@@ -76,16 +59,8 @@ apply_config_file() {
     return 0
   fi
 
-  # Backup existing config if file exists
-  if [[ -f "${target_file}" ]]; then
-    local backup_file="${target_file}.backup.$(date +%s)"
-    log "Backing up existing ${config_type} configuration..."
-    cp "${target_file}" "${backup_file}"
-    log "Backup created: $(basename "${backup_file}")"
-
-    # Clean up old backups, keep only the most recent
-    cleanup_old_backups "${target_file}" "${config_type}"
-  fi
+  # Create backup using common function
+  create_backup "${target_file}" "${config_type}"
 
   log "Replacing ${target_file} with Omarchy ${config_type}..."
   cp "${repo_file}" "${target_file}"

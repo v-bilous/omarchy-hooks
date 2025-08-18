@@ -72,7 +72,7 @@ main() {
   check_os
   check_requirements
 
-  local hooks=("starship" "zellij" "hyprland" "apps" "packages")
+  local hooks=("starship" "zellij" "hyprland" "waybar" "apps" "packages")
   local failed_hooks=()
 
   for hook in "${hooks[@]}"; do
