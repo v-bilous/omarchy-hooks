@@ -19,6 +19,7 @@
 ## Project Structure
 - `install.sh`: Main entry point that orchestrates all hooks
 - `hooks/`: Individual installation scripts for specific tools
+- `hooks/_common/`: Shared utility functions (source with `source "${SCRIPT_DIR}/_common/backup.sh"`)
 - `configs/`: Configuration files to be copied/applied
 - No package.json, Makefile, or language-specific build tools
 

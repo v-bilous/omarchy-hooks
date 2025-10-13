@@ -1,0 +1,29 @@
+-- Autocmds are automatically loaded on the VeryLazy event
+-- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
+--
+-- Add any additional autocmds here
+-- with `vim.api.nvim_create_autocmd`
+--
+-- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
+-- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Disable semantic tokens for jdtls only to fix decoration errors
+-- vim.api.nvim_create_autocmd("LspAttach", {
+--   callback = function(args)
+--     local client = vim.lsp.get_client_by_id(args.data.client_id)
+--     if client and client.name == "jdtls" then
+--       client.server_capabilities.semanticTokensProvider = nil
+--       client.server_capabilities.inlayHintProvider = nil
+--       client.server_capabilities.documentFormattingProvider = nil
+--       client.server_capabilities.documentRangeFormattingProvider = nil
+--     end
+--   end,
+-- })
+
+-- Disable inlay hints for Java files only
+-- vim.api.nvim_create_autocmd("FileType", {
+--   pattern = "java",
+--   callback = function()
+--     vim.lsp.inlay_hint.enable(false, { bufnr = 0 })
+--   end,
+-- })

@@ -72,7 +72,7 @@ main() {
   check_os
   check_requirements
 
-  local hooks=("starship" "zellij" "hyprland" "waybar" "apps" "packages")
+  local hooks=("starship" "zellij" "hyprland" "waybar" "apps" "packages" "nvim")
   local failed_hooks=()
 
   for hook in "${hooks[@]}"; do
@@ -94,4 +94,3 @@ main() {
 if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   main "$@"
 fi
-

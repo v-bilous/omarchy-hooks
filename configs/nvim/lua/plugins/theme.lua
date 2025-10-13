@@ -1,0 +1,1 @@
+/home/vova/.config/omarchy/current/theme/neovim.lua

@@ -15,6 +15,8 @@ error() {
 declare -A PACKAGES_LIST=(
   ["awsvpnclient"]="sudo systemctl enable --now systemd-resolved.service"
   ["aws-cli-bin"]=""
+  ["openssl-1.1"]=""
+  ["google-java-format"]=""
 )
 
 check_package_installed() {
